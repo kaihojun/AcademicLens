@@ -1,12 +1,16 @@
 import pandas as pd
 import mariadb
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # mariadb 연결 설정
 conn = mariadb.connect(
     host="172.16.3.53",  # MariaDB 서버의 IP 주소
     port=3306,           # 기본 MariaDB 포트
     user="goorm",
-    password="123456",
+    password=os.getenv("DB_PASSWORD", ""),
     database="capstone",
 )
 

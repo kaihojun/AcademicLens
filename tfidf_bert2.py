@@ -5,12 +5,16 @@ import torch
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 import mariadb
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 데이터베이스 연결 설정
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': '123456',
+    'password': os.getenv("DB_PASSWORD", ""),
     'database': 'capstone',
     'port': 3307
 }
