@@ -62,7 +62,7 @@ openai.api_key = os.getenv('OPENAI_API_KEY')
 db_config = {
     'host': '127.0.0.1',
     'user': 'goorm',
-    'password': '123456',
+    'password': os.getenv("DB_PASSWORD", ""),
     'database': 'capstone',
     'port':3307
 }
