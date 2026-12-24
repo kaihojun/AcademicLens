@@ -2,12 +2,16 @@ import mariadb
 from collections import Counter
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # MariaDB 설정
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': '123456',
+    'password': os.getenv("DB_PASSWORD", ""),
     'database': 'capstone',
     'port': 3307
 }
