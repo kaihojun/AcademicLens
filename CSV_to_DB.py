@@ -3,6 +3,10 @@ import mariadb
 import ast  # 문자열을 리스트나 딕셔너리로 변환하기 위한 모듈
 import time
 from tqdm import tqdm  # tqdm을 추가합니다
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 start_time = time.time()
 
@@ -11,7 +15,7 @@ conn = mariadb.connect(
     host="127.0.0.1",
     port=3306,
     user="goorm",
-    password="123456",
+    password=os.getenv("DB_PASSWORD", ""),
     database="capstone",
 )
 cursor = conn.cursor()

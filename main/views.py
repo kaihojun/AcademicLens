@@ -62,7 +62,7 @@ openai.api_key = os.getenv('OPENAI_API_KEY')
 db_config = {
     'host': '127.0.0.1',
     'user': 'goorm',
-    'password': '123456',
+    'password': os.getenv("DB_PASSWORD", ""),
     'database': 'capstone',
     'port':3307
 }
@@ -253,7 +253,7 @@ def search(request):
         paper_counts_by_country = dict(sorted(paper_counts_by_country.items(), key=lambda item: item[1], reverse=True))     # 국가별 논문 수 내림차순
 
         # 뉴스 검색 부분
-        api_key = '0a2ea55291cd407d981888a4f26cf25f'
+        api_key = os.getenv('NEWS_API_KEY', '')
         articles = []
 
         if filter_type == 'author':
